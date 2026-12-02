@@ -293,7 +293,8 @@ export default class KiroUsage extends View {
 
     return h_flex()
       .size_full()
-      .px(14)
+      .pl(14)
+      .pr(props()?.hidePalette ? 4 : 14)
       .gap(16)
       .items_center()
       .bg(t.chrome)
