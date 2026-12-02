@@ -1,7 +1,6 @@
-# herdr-app generated type files — rewritten on every start, not ours to track
+# herdr-app generated type files
 mods/kiro-usage/gpui-kit.d.ts
 mods/kiro-usage/jsconfig.json
 
-# OS
-.DS_Store
-Thumbs.db
+# Dependencies
+node_modules/
