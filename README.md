@@ -4,6 +4,8 @@ A [herdr-app](https://herdr.dev/) mod that shows your [Kiro](https://kiro.dev/) 
 
 ![Status bar showing the Kiro ghost icon and usage percentage](preview.png)
 
+![Kiro usage popup showing credits used, subscription, and reset date](popup.png)
+
 ## What it does
 
 - Adds a **Kiro ghost icon + usage %** chip to the status bar, refreshed every 5 minutes

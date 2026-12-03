@@ -320,13 +320,15 @@ export default class KiroUsage extends View {
       )
       .child(div().flex_1())
       .child(kiroChip)
-      .when(!props()?.hidePalette, (el) => el.child(
-        div()
-          .id('palette')
-          .text_color(t.dim)
-          .on_click(() => run('app.palette'))
-          .child(this.hint()),
-      ));
+      .when(!props()?.hidePalette, (el) =>
+        el.child(
+          div()
+            .id('palette')
+            .text_color(t.dim)
+            .on_click(() => run('app.palette'))
+            .child(this.hint()),
+        ),
+      );
   }
 
   render() {
