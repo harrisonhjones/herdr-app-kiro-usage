@@ -4,6 +4,8 @@ A [herdr-app](https://herdr.dev/) mod that shows your [Kiro](https://kiro.dev/) 
 
 ![Status bar showing the Kiro ghost icon and usage percentage](preview.png)
 
+![Kiro usage popup showing credits used, subscription, and reset date](popup.png)
+
 ## What it does
 
 - Adds a **Kiro ghost icon + usage %** chip to the status bar, refreshed every 5 minutes
@@ -19,7 +21,7 @@ A [herdr-app](https://herdr.dev/) mod that shows your [Kiro](https://kiro.dev/) 
 ## Requirements
 
 - [herdr-app](https://herdr.dev/) 0.1.18 or newer
-- [Node.js](https://nodejs.org/) 22 or newer (uses the built-in `sqlite` module — no npm install needed)
+- [Node.js](https://nodejs.org/) 22.5 or newer with `node:sqlite` (Node 24 recommended; no npm install needed)
 - [Kiro CLI](https://kiro.dev/cli/) installed and logged in (`kiro login`)
 
 ## Install
