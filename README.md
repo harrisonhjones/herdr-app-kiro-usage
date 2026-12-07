@@ -28,13 +28,13 @@ A [herdr-app](https://herdr.dev/) mod that shows your [Kiro](https://kiro.dev/) 
 
 1. Copy `mods/kiro-usage/` into your herdr-app home (`~/.config/herdr-app/mods/` on Linux/macOS, `%USERPROFILE%\.config\herdr-app\mods\` on Windows).
 
-2. Clone your active layout and swap `workspace-status` for `kiro-usage` in the status bar block:
+2. Clone your active layout and swap the status bar block's mod for `kiro-usage`:
 
 ```sh
 herdr-app do layout.clone --name main --as my-main
 ```
 
-Then in `~/.config/herdr-app/layouts/my-main.json`, find the `workspace-status` block and change `"mod"` to `"kiro-usage"`:
+Then in `~/.config/herdr-app/layouts/my-main.json`, find the status bar block and change `"mod"` to `"kiro-usage"`:
 
 ```json
 {

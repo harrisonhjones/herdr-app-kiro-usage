@@ -1,5 +1,5 @@
 {
-  "_comment": "Drop-in replacement for the workspace-status block in your layout. Change 'mod' from 'workspace-status' to 'kiro-usage' in your layouts/<name>.json.",
+  "_comment": "Drop-in replacement for the status bar block in your layout. Change 'mod' to 'kiro-usage' in your layouts/<name>.json.",
   "id": "status",
   "type": "block",
   "content": {
