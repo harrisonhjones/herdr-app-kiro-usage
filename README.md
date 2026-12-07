@@ -53,7 +53,7 @@ herdr-app do layout.switch --name my-main
 
 ### Alongside other status-bar mods
 
-Pass `"chip": true` to render just the chip, so it can sit in a row next to `workspace-status` and other usage chips. Add `"hint": true` to also show the command-palette hint at the right edge:
+Pass `"chip": true` to render just the chip, so it can sit in a row with other status bar blocks, such as other usage chips. Add `"hint": true` to also show the command-palette hint at the right edge:
 
 ```json
 { "id": "status-kiro", "type": "block", "content": { "mod": "kiro-usage", "props": { "chip": true } }, "size": { "px": 90 } }
