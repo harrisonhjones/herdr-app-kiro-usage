@@ -51,6 +51,16 @@ Then in `~/.config/herdr-app/layouts/my-main.json`, find the `workspace-status` 
 herdr-app do layout.switch --name my-main
 ```
 
+### Alongside other status-bar mods
+
+Pass `"chip": true` to render just the chip, so it can sit in a row next to `workspace-status` and other usage chips. Add `"hint": true` to also show the command-palette hint at the right edge:
+
+```json
+{ "id": "status-kiro", "type": "block", "content": { "mod": "kiro-usage", "props": { "chip": true } }, "size": { "px": 90 } }
+```
+
+Without `chip`, the mod renders a full status bar (machine, branch, agent count, chip, hint); `"hidePalette": true` drops the hint there.
+
 ## How it works
 
 `kiro-usage.mjs` reads your Kiro CLI auth token directly from its SQLite database (`kiro-cli/data.sqlite3`) and calls the `GetUsageLimits` API endpoint. No credentials are stored or transmitted beyond what the Kiro CLI already manages. The script is called by `main.js` via herdr-app's `exec()` and the result is cached in herdr-app's shared state.
