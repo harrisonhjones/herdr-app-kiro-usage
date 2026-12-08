@@ -109,7 +109,7 @@ export default class KiroUsage extends View {
     const b = keys().find((k) => k.section === 'global' && k.action === 'app.palette');
     const parts = b && b.keys.endsWith('--') ? [...b.keys.slice(0, -2).split('-'), '-'] : b?.keys.split('-');
     const key = parts && parts.map((p) => mod[p.toLowerCase()] ?? p.toUpperCase()).join('');
-    return key ? `${key}  commands` : 'commands';
+    return key ? `${key} commands` : 'commands';
   }
 
   renderPopup(t, usage, err, refreshing) {
@@ -251,6 +251,14 @@ export default class KiroUsage extends View {
       );
   }
 
+  renderHint(t) {
+    return div()
+      .id('palette')
+      .text_color(t.dim)
+      .on_click(() => run('app.palette'))
+      .child(this.hint());
+  }
+
   renderBar(t) {
     const usage = shared(SHARED_KEY);
     const err = shared(SHARED_ERR_KEY);
@@ -291,6 +299,24 @@ export default class KiroUsage extends View {
       )
       .child(div().child(chipLabel));
 
+    // Embedded mode (props.chip): just the chip, to sit beside other status-bar mods.
+    // Add props.hint to also show the command-palette hint at the right edge.
+    if (props()?.chip) {
+      return h_flex()
+        .size_full()
+        .pl(4)
+        .pr(8)
+        .gap(6)
+        .items_center()
+        .bg(t.chrome)
+        .border_t(1)
+        .border_color(t.border)
+        .text_size(11.8)
+        .text_color(t.muted)
+        .child(kiroChip)
+        .when(Boolean(props()?.hint), (el) => el.child(div().flex_1()).child(this.renderHint(t)));
+    }
+
     return h_flex()
       .size_full()
       .pl(14)
@@ -320,15 +346,7 @@ export default class KiroUsage extends View {
       )
       .child(div().flex_1())
       .child(kiroChip)
-      .when(!props()?.hidePalette, (el) =>
-        el.child(
-          div()
-            .id('palette')
-            .text_color(t.dim)
-            .on_click(() => run('app.palette'))
-            .child(this.hint()),
-        ),
-      );
+      .when(!props()?.hidePalette, (el) => el.child(this.renderHint(t)));
   }
 
   render() {

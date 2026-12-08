@@ -28,13 +28,13 @@ A [herdr-app](https://herdr.dev/) mod that shows your [Kiro](https://kiro.dev/) 
 
 1. Copy `mods/kiro-usage/` into your herdr-app home (`~/.config/herdr-app/mods/` on Linux/macOS, `%USERPROFILE%\.config\herdr-app\mods\` on Windows).
 
-2. Clone your active layout and swap `workspace-status` for `kiro-usage` in the status bar block:
+2. Clone your active layout and swap the status bar block's mod for `kiro-usage`:
 
 ```sh
 herdr-app do layout.clone --name main --as my-main
 ```
 
-Then in `~/.config/herdr-app/layouts/my-main.json`, find the `workspace-status` block and change `"mod"` to `"kiro-usage"`:
+Then in `~/.config/herdr-app/layouts/my-main.json`, find the status bar block and change `"mod"` to `"kiro-usage"`:
 
 ```json
 {
@@ -50,6 +50,16 @@ Then in `~/.config/herdr-app/layouts/my-main.json`, find the `workspace-status` 
 ```sh
 herdr-app do layout.switch --name my-main
 ```
+
+### Alongside other status-bar mods
+
+Pass `"chip": true` to render just the chip, so it can sit in a row with other status bar blocks, such as other usage chips. Add `"hint": true` to also show the command-palette hint at the right edge:
+
+```json
+{ "id": "status-kiro", "type": "block", "content": { "mod": "kiro-usage", "props": { "chip": true } }, "size": { "px": 90 } }
+```
+
+Without `chip`, the mod renders a full status bar (machine, branch, agent count, chip, hint); `"hidePalette": true` drops the hint there.
 
 ## How it works
 
